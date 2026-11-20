@@ -1,0 +1,38 @@
+* {
+    color: #ececec;
+    font-family: Roboto, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.app {
+    background-color: #212121;
+    display: flex;
+}
+
+/* Custom scrollbar */
+ .app {
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: #555 transparent;
+}
+
+/* Chrome, Edge, Safari */
+.app::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+.app::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.app::-webkit-scrollbar-thumb {
+    background: #424242;
+    border-radius: 10px !important;
+}
+
+.app::-webkit-scrollbar-thumb:hover {
+    background-color: #686868 !important;
+}

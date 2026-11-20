@@ -1,0 +1,84 @@
+import express from "express";
+import Thread from "../models/Thread.js";
+import getOpenrouterAIAPIResponse from "../utils/openrouterai.js";
+import wrapAsync from "../utils/wrapAsync.js";
+import ExpressError from "../utils/ExpressError.js";
+
+const router = express.Router();
+
+// a route only used for testing purpose
+router.post("/test", wrapAsync(async (req, res, next) => {
+    const newThread = new Thread({
+        threadId : "123b",
+        title : "Thread Testing 1",
+    });
+    const response = await newThread.save();
+    res.send(response);
+}));
+
+// GET all threads
+router.get("/thread", wrapAsync(async(req, res, next) => {
+    const threads = await Thread.find({}).sort({updatedAt : -1});
+    // sorting threads based on descending order of updatedAt... most recent chat at top
+    res.json(threads);
+}));
+
+// GET a specific thread based on threadID
+router.get("/thread/:threadId", wrapAsync(async (req, res, next) => {
+    const {threadId} = req.params;
+    console.log(threadId);
+
+    const thread = await Thread.findOne({threadId});
+    if(!thread) {
+        return next(new ExpressError(404, "Thread not found"));
+    }
+    
+    return res.json(thread.messages);
+}));
+
+// DELETE a specific thread based on threadID
+router.delete("/thread/:threadId", wrapAsync(async (req, res, next) => {
+    const {threadId} = req.params;
+    
+    const deletedThread = await Thread.findOneAndDelete({threadId});
+    if(!deletedThread) {
+        return next(new ExpressError(404, "Thread not found"));
+    }
+    
+    return res.status(200).json({success: "Thread deleted successfully"});
+}));
+
+router.post("/chat", wrapAsync(async (req, res, next) => {
+    const {threadId, message} = req.body;
+    
+    if(!threadId || !message) {
+        return next(new ExpressError(400, "Missing fields in request."));
+    }
+
+    if(!threadId.trim() || !message.trim()) {
+        return next(new ExpressError(400, "Missing fields in request."));
+    }
+
+    let thread = await Thread.findOne({threadId});
+        
+    if(!thread) {
+        // if the thread doesn't exist, create a new thread in DB
+        thread = new Thread({
+            threadId,
+            title : message,
+            messages : [{role : "user", content : message}]
+        });
+    } else {
+        thread.messages.push({role : "user", content : message});
+    }
+
+    const assistantResponse = await getOpenrouterAIAPIResponse(thread.messages);
+        
+    thread.messages.push({role : "assistant", content : assistantResponse});
+    thread.updatedAt = new Date();
+    
+    await thread.save();
+    return res.json({reply: assistantResponse});
+}));
+
+export default router;

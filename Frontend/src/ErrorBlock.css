@@ -1,0 +1,27 @@
+.error-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    padding: 1rem;
+    background-color: #050505;
+    border-radius: 0.8rem;
+}
+
+.fa-circle-exclamation {
+    color: #FF6764;
+    font-size: 1.2rem;
+}
+
+.errorMessage {
+    color: #FF6764;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.dismissIcon {
+    font-size: 0.8rem;
+    margin-left: 1.5rem;
+    cursor: pointer;
+}

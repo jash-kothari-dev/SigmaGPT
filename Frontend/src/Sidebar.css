@@ -1,0 +1,134 @@
+.sidebar {
+    background-color: #171717;
+    color: #b4b4b4;
+    height: 100vh;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    height: 25px;
+    width: 25px;
+    background-color: transparent;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 15px 0px 8px 12px;
+}
+
+button {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 0px 8px 5px 8px;
+    padding: 10px 6px;
+    background-color: transparent;
+    border-radius: 10px;
+    border: solid 0.5px rgba(255, 255, 255, 0.5);
+    font-size: 0.95rem;
+    width: 94%;
+}
+
+button span {
+    margin: 0px 6px;
+}
+
+button:hover {
+    background-color: rgba(180, 180, 180, 0.05);
+}
+
+.history {
+    margin: 5px;
+    padding: 5px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.history li {
+    list-style-type: none;
+    cursor: pointer;
+    padding: 7px 5px;
+    font-size: 0.9rem;
+    border: solid 5px transparent;
+    border-radius: 10px;
+    position: relative;
+}
+
+.history li:hover {
+    background-color: rgba(180, 180, 180, 0.05);
+}
+
+.highlighted {
+    background-color: rgba(100, 100, 100, 0.2);
+    border-radius: 10px;
+}
+
+.fa-trash {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+}
+
+.history li:hover .fa-trash {
+    opacity: 1;
+    color: #fff;
+}
+
+.fa-trash:hover {
+    color: #f87171 !important;
+}
+
+.sign {
+    padding: 15px 0 10px 10px;
+    margin: 10px;
+    border-top: solid 0.25px rgba(255, 255, 255, 0.5);
+    
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    user-select: none;
+}
+
+
+
+
+/* Smooth sidebar transition */
+.sidebar {
+    transition: width 0.3s ease;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* Collapsed sidebar */
+.sidebar.collapsed {
+    width: 70px;
+}
+
+/* Toggle button */
+.sidebar .sidebar-toggle {
+    border: none;
+    color: #b4b4b4;
+    /* padding: 10px; */
+    margin: 12px 0px 0 8px;
+    /* justify-content: center; */
+}
+
+/* Hide history and sign when collapsed */
+.sidebar.collapsed .history,
+.sidebar.collapsed .sign {
+    display: none;
+}
+
+/* Center New Chat icon */
+.sidebar.collapsed .new-chat-btn {
+    width: 48px;
+    justify-content: center;
+    padding: 10px 0;
+}
+
+/* Hide New Chat text */
+.sidebar.collapsed .new-chat-label {
+    display: none;
+}
