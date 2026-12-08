@@ -14,7 +14,7 @@ body {
 }
 
 /* Custom scrollbar */
- .app {
+.app {
     scrollbar-width: thin; /* Firefox */
     scrollbar-color: #555 transparent;
 }

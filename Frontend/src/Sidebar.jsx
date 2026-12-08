@@ -1,16 +1,22 @@
 import "./Sidebar.css";
 import { MyContext } from "./MyContext";
-import { useEffect, useContext, useState } from "react";
+import { useEffect, useContext } from "react";
 import { v4 as uuidv4 } from 'uuid';
 
 function Sidebar() {
-    const [isCollapsed, setIsCollapsed] = useState(false);
-
-    const {allThreads, setAllThreads, currThreadId, setNewChat, setPrompt, setReply, setCurrThreadId, setPrevChats, errorMessage, setErrorMessage} = useContext(MyContext);
+    const {allThreads, setAllThreads, currThreadId, setNewChat, setPrompt, setReply, setCurrThreadId, setPrevChats, setErrorMessage, currUser} = useContext(MyContext);
 
     const getAllThreads = async() => {
+        if(!currUser) {
+            setAllThreads([]);
+            return;
+        }
+
         try {
-            const jsonResponse = await fetch("http://localhost:8080/api/thread/");
+            const jsonResponse = await fetch("http://localhost:8080/api/thread/", {
+                method: "GET",
+                credentials: "include"
+            });
             const response = await jsonResponse.json();
 
             if (!jsonResponse.ok) {
@@ -18,8 +24,6 @@ function Sidebar() {
             }
 
             const filteredData = response?.map((thread) => ({threadId: thread.threadId, title: thread.title}));
-            
-            // console.log(filteredData);
             setAllThreads(filteredData);
         } catch(err) {
             console.dir(err.message);
@@ -29,7 +33,7 @@ function Sidebar() {
 
     useEffect(() => {
         getAllThreads();
-    }, [currThreadId]);
+    }, [currThreadId, currUser]);
 
     const createNewChat = () => {
         setNewChat(true);
@@ -43,7 +47,10 @@ function Sidebar() {
         setCurrThreadId(newThreadId);
 
         try {
-            const jsonResponse = await fetch(`http://localhost:8080/api/thread/${newThreadId}`);
+            const jsonResponse = await fetch(`http://localhost:8080/api/thread/${newThreadId}`, {
+                method: "GET",
+                credentials: "include"
+            });
             const response = await jsonResponse.json();
 
             if (!jsonResponse.ok) {
@@ -62,14 +69,15 @@ function Sidebar() {
 
     const deleteThread = async (threadId) => {
         try {
-            const jsonResponse = await fetch(`http://localhost:8080/api/thread/${threadId}`, {method : "DELETE"});
+            const jsonResponse = await fetch(`http://localhost:8080/api/thread/${threadId}`, {
+                method : "DELETE",
+                credentials: "include"
+            });
             const response = await jsonResponse.json();
 
             if (!jsonResponse.ok) {
                 throw new Error(response.error || "Something went wrong");
             }
-
-            console.log(response);
 
             setAllThreads(prev => prev.filter((thread) => thread.threadId !== threadId));
 
@@ -83,26 +91,15 @@ function Sidebar() {
     }
 
     return (
-        <section className={`sidebar ${isCollapsed ? "collapsed" : ""}`}>
-            <div>
-                <button className="sidebar-toggle" onClick={() => setIsCollapsed(!isCollapsed)} >
-                    <i className="fa-solid fa-bars"></i>
-                </button>
-                
-                {/* logo */}
-                <img src="src/assets/ChatGPT-logo.png" alt="ChatGPT" className="logo"/>
-                <br />
+        <section className="sidebar">
 
-                {/* New Chat Button */}
-                {/* <button onClick={createNewChat}>
-                    <span><i className="fa-regular fa-pen-to-square"></i></span>
-                    New Chat
-                </button> */}
-                <button className="new-chat-btn" onClick={createNewChat}>
-                    <span><i className="fa-regular fa-pen-to-square"></i></span>
-                    <span className="new-chat-label">New Chat</span>
-                </button>
-            </div>
+            <img src="src/assets/ChatGPT-logo.png" alt="ChatGPT" className="logo"/>
+
+            {/* New Chat Button */}
+            <button onClick={createNewChat}>
+                <span><i className="fa-regular fa-pen-to-square"></i></span>
+                New Chat
+            </button>
 
             {/* Chat History */}
             <ul className="history">

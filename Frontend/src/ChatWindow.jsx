@@ -3,18 +3,20 @@ import Chat from "./Chat.jsx";
 import ErrorBlock from "./ErrorBlock.jsx";
 import { MyContext } from "./MyContext.jsx";
 import { useContext, useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { BeatLoader	 } from "react-spinners";
+import { Link } from "react-router-dom";
 
 function ChatWindow() {
-    const {prompt, setPrompt, reply, setReply, currThreadId, newChat, setNewChat, setCurrThreadId, prevChats, setPrevChats} = useContext(MyContext);
+    const navigate = useNavigate();
+    const {prompt, setPrompt, reply, setReply, currThreadId, newChat, setNewChat, setPrevChats, setErrorMessage, currUser, setCurrUser} = useContext(MyContext);
 
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(false);  // state-variable that triggers the loading effect
 
     const getReply = async() => {
         if(prompt.trim() === "") {
             return;
         }
-
         setLoading(true);
 
         const options = {
@@ -25,7 +27,8 @@ function ChatWindow() {
             body: JSON.stringify({
                 message: prompt,
                 threadId: currThreadId,
-            })
+            }),
+            credentials: "include"
         };
 
         try {
@@ -35,12 +38,11 @@ function ChatWindow() {
             if (!jsonResponse.ok) {
                 throw new Error(response.error || "Something went wrong");
             }
-
-            console.log(response.reply);
             
             setReply(response.reply);
         } catch(err) {
             console.dir(err.message);
+            setLoading(false);
             setErrorMessage(err.message);
         }
 
@@ -65,13 +67,43 @@ function ChatWindow() {
         setPrompt("");
     }, [reply]);
 
+    const handleLogout = async () => {
+        try {
+            const jsonResponse = await fetch("http://localhost:8080/logout", {method: "POST", credentials: "include"});
+            const response = await jsonResponse.json();
+
+            if (!jsonResponse.ok) {
+                throw new Error(response.error || "Something went wrong");
+            }
+
+            navigate("/");
+            setCurrUser(null);
+            setErrorMessage(response.success);
+        } catch(err) {
+            console.dir(err.message);
+            setErrorMessage(err.message);
+        }
+    }
+
     return (
         <div className="chatWindow">
             {/* Navbar */}
             <div className="navbar">
                 <span className="threadName">SigmaGPT <i className="fa-solid fa-angle-down"></i></span>
-                <div className="userIcon">
-                    <span><i className="fa-solid fa-user"></i></span>
+                <div className="nav-options">
+                    
+                    {currUser ? (
+                        <><button onClick={handleLogout} >Logout</button> &nbsp; &nbsp; &nbsp; &nbsp;</>
+                    ) : (
+                        <>
+                            <Link to="/signup" style={{textDecoration:"none"}} >SignUp</Link> &nbsp; &nbsp; &nbsp; &nbsp;
+                            <Link to="/login" style={{textDecoration:"none"}} >Login</Link>
+                        </>
+                    )}
+
+                    <div className="userIcon">
+                        <span><i className="fa-solid fa-user"></i></span>
+                    </div>
                 </div>
             </div>
 

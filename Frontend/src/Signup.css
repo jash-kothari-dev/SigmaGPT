@@ -1,0 +1,15 @@
+.signup-container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.signup-form {
+    width: 30%;
+    border: 2px solid white;
+    border-radius: 25px;
+    padding: 30px 60px 30px 40px;
+}
