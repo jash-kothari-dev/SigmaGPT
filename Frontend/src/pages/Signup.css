@@ -13,3 +13,16 @@
     border-radius: 25px;
     padding: 30px 60px 30px 40px;
 }
+
+.signup-form button {
+    cursor: pointer;
+    padding: 10px 16px;
+    background-color: transparent;
+    border: solid 0.5px rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.signup-form button:hover {
+    background-color: rgba(180, 180, 180, 0.05);
+}

@@ -50,7 +50,7 @@ passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
 app.use("/api", chatRoutes);
-app.use("/", authRoutes);
+app.use("/api", authRoutes);
 
 app.all("/{*splat}", (req, res, next) => {
     next(new ExpressError(404, "Page not found!"));

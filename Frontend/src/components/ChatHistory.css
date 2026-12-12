@@ -1,0 +1,40 @@
+.history {
+    margin: 5px;
+    padding: 5px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.history li {
+    list-style-type: none;
+    cursor: pointer;
+    padding: 7px 5px;
+    font-size: 0.9rem;
+    border: solid 5px transparent;
+    border-radius: 10px;
+    position: relative;
+}
+
+.history li:hover {
+    background-color: rgba(180, 180, 180, 0.05);
+}
+
+.highlighted {
+    background-color: rgba(100, 100, 100, 0.2);
+    border-radius: 10px;
+}
+
+.fa-trash {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+}
+
+.history li:hover .fa-trash {
+    opacity: 1;
+    color: #fff;
+}
+
+.fa-trash:hover {
+    color: #f87171 !important;
+}

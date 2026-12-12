@@ -9,19 +9,19 @@ body {
 }
 
 .app {
-    background-color: #212121;
+    background-color: #000;
     display: flex;
 }
 
 /* Custom scrollbar */
 .app {
     scrollbar-width: thin; /* Firefox */
-    scrollbar-color: #555 transparent;
+    scrollbar-color: #171717 transparent;
 }
 
 /* Chrome, Edge, Safari */
 .app::-webkit-scrollbar {
-    width: 6px !important;
+    width: 4px !important;
 }
 
 .app::-webkit-scrollbar-track {
@@ -29,10 +29,11 @@ body {
 }
 
 .app::-webkit-scrollbar-thumb {
-    background: #424242;
+    background: #171717;
     border-radius: 10px !important;
 }
 
 .app::-webkit-scrollbar-thumb:hover {
-    background-color: #686868 !important;
+    background-color: #171717 !important;
+    width : 4px !important;
 }
